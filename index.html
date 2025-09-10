@@ -57,9 +57,12 @@
         <!-- Challenge 3.2 | Your Turn -->
         <button id="changeAnotherContentBtn">Change The Content Below</button>
         <div id="anotherContentDiv"><h4>Your Original Content</h4></div>
-        <script>
-            // Your code here
-        </script>
+      <script>
+  document.getElementById("changeAnotherContentBtn").addEventListener("click", () => {
+    const target = document.getElementById("anotherContentDiv");
+    target.innerHTML = "<h4>Content updated!!</h4>";
+  });
+</script>
 
         <hr>
     </section>
@@ -124,9 +127,19 @@
         <!-- Challenge 4.1 | Your Turn -->
          <!-- Here's a resource for a potential hint: https://rb.gy/2vl4fs -->
         <div id="colorDiv" style="width:100px; height:100px; background-color:lightblue;"></div>
-        <script>
-            // Your code here
-        </script>
+     <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const colorDiv = document.getElementById("colorDiv");
+    const colorBtn = document.getElementById("colorBtn");
+
+    colorBtn.addEventListener("click", () => {
+      const randomColor = "#" + Math.floor(Math.random() * 16777215)
+        .toString(16)
+        .padStart(6, "0");
+      colorDiv.style.backgroundColor = randomColor;
+    });
+  });
+</script>
         <button id="colorBtn">Change Color</button>
 
         <hr>
@@ -185,16 +198,34 @@
         <h4 id="yourResult">[Your Promise Results Here]</h4>
         <script>
             function yourAsyncFunction() {
-                // Your code here
-            }
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        const randomNum = Math.random();
+        if (randomNum > 0.5) {
+          resolve(`✅ Success! Random number ${randomNum.toFixed(2)} > 0.5`);
+        } else {
+          reject(`❌ Failure! Random number ${randomNum.toFixed(2)} ≤ 0.5`);
+        }
+      }, 1000);
+    });
+  }
 
-            document.getElementById('handleYourAsyncButton').addEventListener('click', () => {
-                // Your Code here
-            });
-        </script>
+  document.getElementById('handleYourAsyncButton').addEventListener('click', () => {
+    const resultEl = document.getElementById('yourResult');
+    resultEl.innerText = "Working...";
+    resultEl.style.color = "black"; // reset
 
-        <hr>
-    </section>
+    yourAsyncFunction()
+      .then(message => {
+        resultEl.innerText = message;
+        resultEl.style.color = "green";
+      })
+      .catch(error => {
+        resultEl.innerText = error;
+        resultEl.style.color = "red";
+      });
+  });
+</script>
 
     <section>
         <h1 style="color: green; text-align: center;">Challenge 5.2.1 | Example</h1>

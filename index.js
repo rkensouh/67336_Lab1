@@ -13,6 +13,7 @@ console.log("Hello, World!");
 // Write JavaScript code below to display "Welcome to JavaScript!" in the console.
 
 // Your code here
+console.log("Welcome to JavaScript!");
 
 // Challenge 1.1
 // Now let's get into variables and data types of JS. 
@@ -33,6 +34,12 @@ console.log(greeting, nextYearAge);
 
 // Your code here
 
+let color = "Pink";
+let height = "157 cm";
+let yes = true;
+let colorAndHeight = color+" "+height
+console.log(colorAndHeight, yes);
+
 //Challenge 1.2
 // Here is an example of a function in JS that calculates the sum of two given numbers a and b:
 function sum(a, b) {
@@ -46,6 +53,17 @@ console.log(sum(5, 7));
 // Call the function with different arguments and display the results in the console.
 
 // Your code here
+function concatStrings(str1, str2) {
+    if (typeof str1 === "string" && typeof str2 === "string") {
+        return str1 + str2;   // concatenation
+    } else {
+        return "Invalid Arguments!";
+    }
+}
+
+console.log(concatStrings("Hello, ", "World!"));   
+console.log(concatStrings("Reem", " Kensouh"));  
+console.log(concatStrings("JS", 101)); 
 
 // Challenge 1.3
 // Here is an example of if-else statements in JS. It logs to console depending on whether certain conditions are fulfilled.
@@ -62,6 +80,20 @@ if (number > 0) {
 
 // Your code here
 
+function checkString(str) {
+    if (str.length === 0) {
+        console.log("The string is empty.");
+    } else if (str.length === 1) {
+        console.log("The string has only one character.");
+    } else {
+        console.log("The string has multiple characters.");
+    }
+}
+
+console.log(checkString(""));       
+console.log(checkString("A"));       
+console.log(checkString("Hello")); 
+
 // Challenge 1.4
 // Here we have an example of a for loop that prints its incrementation to the console from 1 to 10.
 for (let i = 1; i <= 10; i++) {
@@ -71,6 +103,12 @@ for (let i = 1; i <= 10; i++) {
 // Write a program that prints only the even numbers from 1 to 20 using a for loop.
 
 // Your code here
+
+for (let i = 1; i <= 20; i++) {
+    if (i % 2 === 0) {
+        console.log(i);
+    }
+}
 
 // Challenge 1.5
 // Here we have an example of a while loop that prints its incrementation to the console from 1 to 10.
@@ -83,6 +121,13 @@ while (i <= 10) {
 // Write a program that prints the even numbers from 20 to 1 using a while loop.
 
 //Your code here
+let j = 20;
+while (j >= 1) {
+    if (j % 2 === 0) {
+        console.log(j);
+    }
+    j--;
+}
 
 // Challenge 2.1
 // Here we have a function that takes in an array and adds the sum of all the numbers in the array as an output.
@@ -102,6 +147,13 @@ console.log(arraySum(numbers));
 
 // Your code here
 
+let favoriteFoods = ["Shawarma", "Negresco Pasta", "Cookies", "Burgers", "Tiramisu"];
+favoriteFoods.forEach(food => console.log(food));
+function listFoods(arr) {
+    return arr.join(", ");
+}
+console.log(listFoods(favoriteFoods));  
+
 // Challenge 2.2
 // Here we define a Person object with various properties like name, age, and job.
 let person = {
@@ -120,6 +172,18 @@ printPerson(person);
 // Then, write a function that takes a car object and prints its properties.
 
 // Your code here
+
+let car = {
+    make: "Toyota",
+    model: "Corolla",
+    year: 2020
+};
+console.log(car);
+
+function printCar(c) {
+    console.log(`Make: ${c.make}, Model: ${c.model}, Year: ${c.year}`);
+}
+printCar(car);
 
 // Challenge 2.3
 // Here we have a function that manipulates an array of numbers that we previously defined in Challenge 2.1.
@@ -142,6 +206,20 @@ console.log(updateJob({name: "Peter", age: 21, job: "Engineer"}, "Manager"));
 // Then, write a function that updates the year of a car object.
 
 // Your code here
+
+function removeLastItem(arr) {
+    arr.pop();
+    return arr;
+}
+console.log(removeLastItem([10, 20, 30, 40])); // [10, 20, 30]
+
+function updateCarYear(c, newYear) {
+    c.year = newYear;
+    return c;
+}
+
+let myCar = { make: "Honda", model: "Civic", year: 2018 };
+console.log(updateCarYear(myCar, 2024));
 
 // Incorporating HTML with JS
 
@@ -170,6 +248,16 @@ console.log(myDiv, myP, myH1);
 
 // Your code here
 
+const anotherDivById = document.getElementById("anotherDiv");
+
+const anotherDivByQS = document.querySelector("#anotherDiv");
+const anotherPByQS   = document.querySelector(".anotherP");
+
+
+console.log(anotherDivById, anotherDivByQS, anotherPByQS);
+
+
+
 // Challenge 3.2
 // Here is an example of changing the content of an element we selected in Challenge 3.1:
 myDiv.textContent = "Hello, World!";
@@ -177,12 +265,13 @@ myDiv.textContent = "Hello, World!";
 // Write a program that changes the content of an element you selected in Challenge 3.1.
 
 // Your code here
+anotherDivById.textContent = "Hello, this is Reem.";
+anotherPByQS.textContent = "I am attempting to change the paragraph!";
 
 // See the section marked "Challenge 3.2 | Example" in index.html for an example of how we can use JS manipulation of selected elements to make a button.
 // Add a button to the HTML file and write a program that changes the content of a div when the button is clicked.
 
 // Challenge 3.3
-
 // Challenge 3.3.1 | Example
 // Here is an example of creating a new element using JS and adding it to the DOM.
 let newElement = document.createElement("p");
@@ -192,6 +281,9 @@ document.body.appendChild(newElement);
 // Write code that creates a new element and adds it to the DOM.
 
 // Your code here
+let newHeading = document.createElement("h2");
+newHeading.textContent = "Adding a new element here :)";
+document.body.appendChild(newHeading);
 
 // See the section marked "Challenge 3.3.2 | Example" in index.html for a more advanced example of how we can use this ability to create and add elements to create a dynamic grocery list.
 
@@ -295,13 +387,30 @@ function displayData(data) {
 // Hint: use the helpful tip from the example in Challenge 5.2.1 to reference the JSON output quickly.
 
 function fetchYourData() {
-    // Your code here
+console.log("Button clicked, starting fetch...");
+  fetch("https://api.github.com/users")
+    .then(response => response.json())
+    .then(data => {
+      console.log(data); // raw data in console
+      displayYourData(data);
+    })
+    .catch(error => console.error("Error:", error));
 }
 
 function displayYourData(data) {
     const dataDisplay = document.getElementById('yourDataDisplay');
     dataDisplay.innerHTML = ''; 
-    // Your code here
+data.forEach(user => {
+    const userElement = document.createElement("div");
+    userElement.classList.add("github-user");
+    userElement.innerHTML = `
+      <p>
+        <strong>Login:</strong> ${user.login} <br>
+        <strong>Profile:</strong> <a href="${user.html_url}" target="_blank">${user.html_url}</a>
+      </p>
+    `;
+    dataDisplay.appendChild(userElement);
+  });
 }
 
 // Congratulations! You have now completed learning the basics of Javascript. 
